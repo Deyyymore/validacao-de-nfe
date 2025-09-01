@@ -1,0 +1,124 @@
+ <!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NFe Hub — Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z"/></svg>
+      <span>NFe Hub</span><em>protótipo</em>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab is-active" data-tab="upload" role="tab" aria-selected="true">Upload</button>
+      <button class="tab" data-tab="consulta" role="tab">Consulta</button>
+      <button class="tab" data-tab="lista" role="tab">NF-es</button>
+      <button class="tab" data-tab="logs" role="tab">Logs</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- UPLOAD -->
+    <!-- UPLOAD -->
+<section id="panel-upload" class="panel is-active" role="tabpanel">
+  <div class="card">
+    <h2>Enviar XML de NFe (múltiplos)</h2>
+    <p class="muted">Selecione vários arquivos .xml ao mesmo tempo. Todos serão enviados e analisados em lote.</p>
+    <div class="grid">
+      <input type="file" id="xml_files" accept=".xml" multiple />
+      <button class="btn primary" id="btnUpload">Enviar</button>
+    </div>
+    <pre id="out" class="pre"></pre>
+  </div>
+</section>
+
+    <!-- CONSULTA POR CHAVE -->
+    <section id="panel-consulta" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Consulta por chave (44 dígitos)</h2>
+        <div class="grid">
+          <input type="text" id="chave_input" placeholder="Digite ou escaneie a chave" maxlength="44" />
+          <button class="btn" id="btnChave">Consultar</button>
+        </div>
+        <pre id="consulta" class="pre"></pre>
+      </div>
+    </section>
+
+    <!-- LISTA DE NFE -->
+    <section id="panel-lista" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row between">
+          <h2>Notas Fiscais</h2>
+          <div class="filters">
+            <label>Status
+              <select id="status">
+                <option value="">(todos)</option>
+                <option value="pendente">pendente</option>
+                <option value="autorizada">autorizada</option>
+                <option value="rejeitada">rejeitada</option>
+              </select>
+            </label>
+            <label>Por página
+              <input id="per" type="number" value="10" min="1" max="100" />
+            </label>
+            <button class="btn" id="btnList">Atualizar</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Chave</th>
+                <th>Valor</th>
+                <th>Emissão</th>
+                <th>Status</th>
+                <th style="width:1%"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-list"></tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <button class="btn ghost" id="prev">‹ Anterior</button>
+          <span id="page-info" class="muted"></span>
+          <button class="btn ghost" id="next">Próxima ›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="panel-logs" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row between">
+          <h2>Logs de Auditoria</h2>
+          <div class="filters">
+            <label>Por página
+              <input id="logs_per" type="number" value="10" min="1" max="100" />
+            </label>
+            <button class="btn" id="btnLogs">Atualizar</button>
+          </div>
+        </div>
+
+        <div id="logs" class="logs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span>© NFe Hub — Demo acadêmica</span>
+    <p> <span>Aluno: Dierry Rosias</span>
+    <span>Orientador: Prof. José Carlos Toniazzo</span>  </p>
+    
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

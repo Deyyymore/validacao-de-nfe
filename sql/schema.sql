@@ -1,0 +1,41 @@
+-- Criação do banco (se necessário): CREATE DATABASE nfe_hub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE nfe_hub;
+
+CREATE TABLE IF NOT EXISTS nfes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  chave CHAR(44) NOT NULL UNIQUE,
+  cnpj_emitente CHAR(14) NOT NULL,
+  cnpj_destinatario CHAR(14) NULL,
+  valor_total DECIMAL(15,2) NOT NULL DEFAULT 0,
+  data_emissao DATETIME NULL,
+  status ENUM('pendente','autorizada','rejeitada','erro') NOT NULL DEFAULT 'pendente',
+  xml_path VARCHAR(255) NOT NULL,
+  hash_integridade CHAR(64) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_emit (cnpj_emitente),
+  INDEX idx_dest (cnpj_destinatario)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS erps (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(255) NOT NULL,
+  token_hash CHAR(64) NOT NULL UNIQUE,
+  escopos JSON NOT NULL,
+  ativo TINYINT(1) NOT NULL DEFAULT 1,
+  expires_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS audits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL,
+  acao VARCHAR(64) NOT NULL,
+  entidade VARCHAR(64) NOT NULL,
+  entidade_id INT NULL,
+  payload JSON NULL,
+  ip_address VARCHAR(45) NULL,
+  user_agent VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

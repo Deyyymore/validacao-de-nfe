@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "NFe Hub XAMPP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost/nfe-hub-xampp/public/"
+      }
+    },
+    {
+      "name": "Create ERP Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\":\"ERP Demo\"}"
+        },
+        "url": "http://localhost/nfe-hub-xampp/api/erp_tokens.php"
+      }
+    },
+    {
+      "name": "Upload NFe",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "xml_file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "http://localhost/nfe-hub-xampp/api/upload.php"
+      }
+    },
+    {
+      "name": "List NFes",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost/nfe-hub-xampp/api/nfes.php?status=&per_page=10&page=1"
+      }
+    },
+    {
+      "name": "Show NFe",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost/nfe-hub-xampp/api/nfe.php?chave="
+      }
+    },
+    {
+      "name": "Validate NFe (mock)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost/nfe-hub-xampp/api/validate.php?chave="
+      }
+    },
+    {
+      "name": "ERP: List NFes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-ERP-TOKEN",
+            "value": "{{erp_token}}"
+          }
+        ],
+        "url": "http://localhost/nfe-hub-xampp/api/nfes.php"
+      }
+    }
+  ]
+}

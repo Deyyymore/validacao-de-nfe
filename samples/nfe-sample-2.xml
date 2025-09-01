@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe Id="NFe35240112345678000155100000000222345678901235" versao="4.00">
+    <ide>
+      <cUF>35</cUF>
+      <dhEmi>2025-09-01T11:00:00-03:00</dhEmi>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>2</nNF>
+    </ide>
+    <emit>
+      <CNPJ>12345678000102</CNPJ>
+      <xNome>Empresa Emitente 2</xNome>
+    </emit>
+    <dest>
+      <CNPJ>98765432000102</CNPJ>
+      <xNome>Empresa Destinatária 2</xNome>
+    </dest>
+    <total>
+      <ICMSTot>
+        <vNF>2899.50</vNF>
+      </ICMSTot>
+    </total>
+  </infNFe>
+</NFe>
